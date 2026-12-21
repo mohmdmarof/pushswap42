@@ -12,86 +12,104 @@
 
 #include "push_swap.h"
 
-static unsigned	array_size(char **str)
+static int	add_number(t_int_arry *in, char *tok)
 {
-	int			i;
-	unsigned	count;
-
-	i = 0;
-	count = 0;
-	while (str[i])
-	{
-		if (is_int(str[i]))
-			count++;
-		i++;
-	}
-	return (count);
-}
-
-static int	is_repeated(int *arr_int, int num, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		if (arr_int[i] == num)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-static int	fill(int *arr, char **args)
-{
-	size_t		i;
-	size_t		j;
 	long long	num;
+	size_t		i;
 
+	if (!is_int(tok))
+		return (0);
+	num = ft_atoll(tok);
+	if (num > INT_MAX || num < INT_MIN)
+		return (0);
 	i = 0;
-	j = 0;
-	while (args[i])
+	while (i < in->size)
 	{
-		if (!is_int(args[i]) && !strat_type(args[i]))
+		if (in->arr[i] == num)
 			return (0);
-		if (is_int(args[i]))
-		{
-			num = ft_atoll(args[i]);
-			if (num > INT32_MAX || INT32_MIN > num)
-				return (0);
-			if (is_repeated(arr, num, j))
-				return (0);
-			arr[j++] = num;
-		}
 		i++;
 	}
+	in->arr[in->size++] = (int)num;
 	return (1);
 }
 
+/* a token is --bench, one strategy selector, or an integer */
+static int	parse_token(t_int_arry *in, char *tok)
+{
+	t_algtype	type;
+
+	if (!ft_strncmp(tok, "--bench", 8))
+	{
+		in->bench = 1;
+		return (1);
+	}
+	type = strat_type(tok);
+	if (type == NONE)
+		return (add_number(in, tok));
+	if (in->strat != NONE && in->strat != type)
+		return (0);
+	in->strat = type;
+	return (1);
+}
+
+/* one argument may hold several space separated tokens: "3 2 1" */
+static int	parse_one_arg(t_int_arry *in, char *arg)
+{
+	char	**tokens;
+	int		i;
+	int		ok;
+
+	tokens = ft_split(arg, ' ');
+	if (!tokens)
+		return (0);
+	ok = 1;
+	i = 0;
+	while (ok && tokens[i])
+	{
+		ok = parse_token(in, tokens[i]);
+		i++;
+	}
+	free_tokens(tokens);
+	return (ok);
+}
+
+static t_int_arry	*fail(t_int_arry *in)
+{
+	write(2, "Error\n", 6);
+	if (in)
+		free(in->arr);
+	free(in);
+	return (NULL);
+}
+
+/*
+** Returns NULL (after printing Error) on any invalid input.
+** A result with size 0 means only flags were given: nothing to sort.
+*/
 t_int_arry	*parse_args(char **args)
 {
-	t_int_arry	*arr;
-	unsigned	arr_num;
+	t_int_arry	*in;
+	long		max;
+	int			i;
 
-	arr_num = array_size(args);
-	if (!arr_num)
-		return (NULL);
-	arr = (t_int_arry *) malloc(sizeof(t_int_arry));
-	if (!arr)
-		return (NULL);
-	arr->arr = (int *) malloc(sizeof(int) * arr_num);
-	if (!arr->arr)
+	max = count_tokens(args);
+	if (max < 0)
+		return (fail(NULL));
+	in = (t_int_arry *)malloc(sizeof(t_int_arry));
+	if (!in)
+		return (fail(NULL));
+	in->size = 0;
+	in->strat = NONE;
+	in->bench = 0;
+	in->arr = (int *)malloc(sizeof(int) * (max + 1));
+	if (!in->arr)
+		return (fail(in));
+	i = 0;
+	while (args[i])
 	{
-		free(arr);
-		return (NULL);
+		if (!parse_one_arg(in, args[i]))
+			return (fail(in));
+		i++;
 	}
-	arr->size = arr_num;
-	if (!fill(arr->arr, args))
-	{
-		write(2, "Error\n", 6);
-		free(arr->arr);
-		free(arr);
-		return (NULL);
-	}
-	return (arr);
+	return (in);
 }

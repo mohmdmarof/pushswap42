@@ -30,7 +30,7 @@ typedef struct s_stack
 }	t_stack;
 
 t_node	*node_new(int value);
-t_stack	*stack_init();
+t_stack	*stack_init(void);
 void	stack_free(t_stack *s);
 void	attach_top(t_stack *s, t_node *n);
 void	attach_bottom(t_stack *s, t_node *n);
@@ -42,5 +42,9 @@ int		get_rank_pos(t_stack *a, int rank);
 void	assign_ranks(t_stack *s);
 int		get_min_rank(t_stack *b);
 int		get_max_rank(t_stack *b);
+int		stack_swap(t_stack *s);
+int		stack_rotate(t_stack *s);
+int		stack_rrotate(t_stack *s);
+int		stack_push(t_stack *from, t_stack *to);
 
 #endif

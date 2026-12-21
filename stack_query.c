@@ -90,7 +90,7 @@ int	get_max_rank(t_stack *b)
 	int		max;
 	int		max_pos;
 
-	if (!b || !b->top)	
+	if (!b || !b->top)
 		return (-1);
 	n = b->top;
 	pos = 0;
@@ -108,14 +108,15 @@ int	get_max_rank(t_stack *b)
 	}
 	return (max_pos);
 }
+
 int	get_min_rank(t_stack *b)
 {
 	int		pos;
-	t_node 	*n;
+	t_node	*n;
 	int		min;
 	int		min_pos;
 
-	if (!b || !b->top)	
+	if (!b || !b->top)
 		return (-1);
 	n = b->top;
 	pos = 0;

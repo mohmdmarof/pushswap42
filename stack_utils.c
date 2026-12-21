@@ -22,13 +22,12 @@ t_stack	*stack_init(void)
 	new->bottom = NULL;
 	new->top = NULL;
 	new->size = 0;
-
 	return (new);
 }
 
 void	stack_free(t_stack *stack)
 {
-	t_node *n;
+	t_node	*n;
 
 	if (!stack)
 		return ;

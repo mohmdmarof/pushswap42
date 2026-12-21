@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	Count_Bits(int n)
+static int	count_bits(int n)
 {
 	int	bits;
 
@@ -47,17 +47,17 @@ static void	sort(t_psobject *obj, int num_iter)
 	}
 }
 
-static void	redix(t_psobject *obj)
+static void	radix(t_psobject *obj)
 {
 	int		bits;
-	t_stack *a;
-	
+	t_stack	*a;
+
 	if (obj)
 	{
 		if (!obj->a)
 			return ;
 		a = obj->a;
-		bits = Count_Bits(a->size - 1);
+		bits = count_bits(a->size - 1);
 		sort(obj, bits);
 	}
 }
@@ -66,11 +66,14 @@ void	complex_strategy(t_psobject *obj)
 {
 	if (obj && obj->a)
 	{
-		if (obj->a->size == 1)
-			return ;
 		if (is_sorted(obj->a))
 			return ;
+		if (obj->a->size <= 5)
+		{
+			simple_strategy(obj);
+			return ;
+		}
 		assign_ranks(obj->a);
-		redix(obj);
+		radix(obj);
 	}
 }

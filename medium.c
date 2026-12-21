@@ -96,6 +96,11 @@ void	medium_strategy(t_psobject *obj)
 		return ;
 	if (is_sorted(obj->a))
 		return ;
+	if (obj->a->size <= 5)
+	{
+		simple_strategy(obj);
+		return ;
+	}
 	assign_ranks(obj->a);
 	chunk(obj);
 	pull(obj);

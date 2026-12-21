@@ -27,15 +27,15 @@ t_algtype	strat_type(char *str)
 	if (str)
 	{
 		if (!ft_strcmp(str, "--simple"))
-			return (simple);
+			return (SIMPLE);
 		if (!ft_strcmp(str, "--medium"))
-			return (medium);
+			return (MEDIUM);
 		if (!ft_strcmp(str, "--complex"))
-			return (complex);
+			return (COMPLEX);
 		if (!ft_strcmp(str, "--adaptive"))
-			return (adaptive);
+			return (ADAPTIVE);
 	}
-	return (Error);
+	return (NONE);
 }
 
 long long	ft_atoll(const char *str)

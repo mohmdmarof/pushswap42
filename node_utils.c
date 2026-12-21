@@ -12,8 +12,6 @@
 
 #include "libstack.h"
 
-#include "libstack.h"
-
 t_node	*node_new(int value)
 {
 	t_node	*n;
